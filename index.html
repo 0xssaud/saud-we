@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Litecoin Payment</title>
+  <style>
+    body {
+      background-color: #f2f2f2;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .payment-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+    }
+    h2 {
+      margin-bottom: 10px;
+    }
+    .timer {
+      font-size: 18px;
+      color: #ff3333;
+      margin-bottom: 20px;
+    }
+    .amount {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .coin {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .qr {
+      margin: 20px 0;
+    }
+    .address {
+      font-size: 14px;
+      word-break: break-all;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .note {
+      font-size: 13px;
+      color: #666;
+      margin-top: 15px;
+    }
+    .confirmation {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-box">
+    <h2>You pay network fee</h2>
+    <div class="timer" id="timer">0:59:10</div>
+
+    <div class="amount">1.188917 LTC</div>
+    <div class="coin">LTC</div>
+
+    <p>Scan QR code or send exact amount to specified address</p>
+
+    <div class="qr">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=ltc1qvlyg33kk3s3h0wdg5d3st567uec8g9wg0g4lx0" alt="QR Code">
+    </div>
+
+    <div class="address">
+      ltc1qvlyg33kk3s3h0wdg5d3st567uec8g9wg0g4lx0
+    </div>
+
+    <div class="confirmation">
+      Payment Confirmation process<br>
+      <strong>0 from 2</strong>
+    </div>
+
+    <div class="note">
+      After payment, wait until you are redirected to the order confirmation.
+    </div>
+  </div>
+
+  <script>
+    // Simple countdown timer
+    let totalSeconds = (59 * 60) + 10;
+    const timerElement = document.getElementById("timer");
+
+    function updateTimer() {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+      totalSeconds--;
+      if (totalSeconds >= 0) {
+        setTimeout(updateTimer, 1000);
+      } else {
+        timerElement.textContent = "Expired";
+      }
+    }
+
+    updateTimer();
+  </script>
+</body>
+</html>
